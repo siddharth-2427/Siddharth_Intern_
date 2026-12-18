@@ -5,6 +5,7 @@ const props = defineProps<{
   alt: string
   width?: number | string
   height?: number | string
+  imgClass?: string
 }>()
 
 const asset = useAssetUrl()
@@ -27,6 +28,6 @@ const resolved = computed(() => {
     :height="height"
     loading="lazy"
     decoding="async"
-    class="bg-cream"
+    :class="['bg-cream', imgClass]"
   />
 </template>

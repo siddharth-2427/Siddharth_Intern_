@@ -39,16 +39,16 @@ const dishes: SignatureDish[] = [
     id="signature-dishes"
     tabindex="-1"
     aria-labelledby="signature-dishes-heading"
-    class="scroll-mt-20 relative bg-maroon pattern-overlay py-14 lg:py-24 pb-24 lg:pb-32 text-white focus:outline-none focus-on-dark"
+    class="scroll-mt-20 relative bg-maroon pattern-overlay pattern-drift py-14 lg:py-24 pb-24 lg:pb-32 text-white overflow-hidden focus:outline-none focus-on-dark"
   >
     <div class="max-w-6xl mx-auto px-4 md:px-8">
       <!-- Centered Heading -->
-      <div class="text-center reveal mb-12">
+      <div data-reveal="fade-in" class="text-center mb-12">
         <h2
           id="signature-dishes-heading"
-          class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide text-white"
+          class="heading-mask font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide text-white"
         >
-          SIGNATURE DISHES
+          <span class="heading-mask-inner">SIGNATURE DISHES</span>
         </h2>
         <div class="heading-bar heading-bar-center w-16 h-1 bg-gold mx-auto mt-4 rounded-full" aria-hidden="true"></div>
       </div>
@@ -59,21 +59,24 @@ const dishes: SignatureDish[] = [
           v-for="(dish, idx) in dishes"
           :key="dish.name"
           tabindex="0"
-          class="reveal group relative rounded-2xl overflow-hidden shadow-xl aspect-[3/4] bg-maroondark focus-on-dark"
-          :style="{ transitionDelay: `${idx * 100}ms` }"
+          data-reveal="fade-up"
+          :data-delay="idx * 120"
+          class="group relative rounded-2xl overflow-hidden shadow-xl aspect-[3/4] bg-maroondark focus-on-dark transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl focus-visible:-translate-y-1.5 focus-visible:shadow-2xl"
         >
-          <ScrollImage
-            :src="dish.image"
-            :alt="dish.alt"
-            :width="600"
-            :height="800"
-            img-class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 group-focus-visible:scale-105"
-          />
+          <div class="w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.06] group-focus-visible:scale-[1.06]">
+            <ScrollImage
+              :src="dish.image"
+              :alt="dish.alt"
+              :width="600"
+              :height="800"
+              class="w-full h-full object-cover"
+            />
+          </div>
           <div
-            class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent transition-colors duration-500 group-hover:from-black/90 group-focus-visible:from-black/90"
+            class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent transition-colors duration-300 group-hover:from-black/95 group-focus-visible:from-black/95"
             aria-hidden="true"
           ></div>
-          <div class="absolute bottom-0 left-0 right-0 p-6">
+          <div class="absolute bottom-0 left-0 right-0 p-6 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
             <h3 class="font-heading text-2xl font-semibold text-white">{{ dish.name }}</h3>
             <p class="text-sm text-white/90 font-light mt-2 leading-relaxed">{{ dish.description }}</p>
           </div>
@@ -81,9 +84,9 @@ const dishes: SignatureDish[] = [
       </div>
     </div>
 
-    <!-- Curved bottom edge transitioning into white section below -->
-    <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none" aria-hidden="true">
-      <svg class="relative block w-full h-10 md:h-16 text-white" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <!-- Curved bottom edge with slow horizontal drift -->
+    <div class="wave-drift absolute bottom-0 -left-4 -right-4 overflow-hidden leading-none pointer-events-none" aria-hidden="true">
+      <svg class="relative block w-[106%] h-10 md:h-16 text-white" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d="M0,0 C300,110 900,110 1200,0 L1200,120 L0,120 Z" fill="currentColor"></path>
       </svg>
     </div>

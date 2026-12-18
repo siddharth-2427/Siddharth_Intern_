@@ -4,6 +4,8 @@ interface TimelinePoint {
   description: string;
 }
 
+const { storyOffset } = useParallax();
+
 const paragraphs: string[] = [
   'What began as a small, unassuming eatery in the town of Dindigul in 1957 was built on a simple idea: serve honest, flavourful biryani cooked fresh every day. Locals gathered around modest tables for a plate that felt both comforting and unmistakable.',
   'At the heart of the kitchen was a signature masala, roasted and ground by hand using whole spices. Rather than relying on shortcuts, each batch was prepared to balance warmth, aroma, and depth without overpowering the meat.',
@@ -35,27 +37,29 @@ const timeline: TimelinePoint[] = [
     class="scroll-mt-20 bg-cream py-14 lg:py-24 focus:outline-none"
   >
     <div class="max-w-6xl mx-auto px-4 md:px-8">
-      <div class="reveal mb-10 lg:mb-12">
+      <div data-reveal="fade-in" class="mb-10 lg:mb-12">
         <h2
           id="story-heading"
-          class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal"
+          class="heading-mask font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal"
         >
-          Our Story, Since 1957
+          <span class="heading-mask-inner">Our Story, Since 1957</span>
         </h2>
         <div class="heading-bar w-16 h-1 bg-gold mt-4 rounded-full" aria-hidden="true"></div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <!-- Story Image -->
-        <div class="lg:col-span-5 reveal">
+        <!-- Story Image with gentle parallax and soft clip-path reveal -->
+        <div class="lg:col-span-5" :style="{ transform: `translateY(${storyOffset}px)` }">
           <div class="overflow-hidden rounded-2xl shadow-md bg-white aspect-[4/5] md:aspect-[4/3] lg:aspect-[4/5]">
-            <ScrollImage
-              src="images/story.jfif"
-              alt="Traditional spices and seeraga samba rice used in Dindigul biryani"
-              :width="640"
-              :height="800"
-              img-class="w-full h-full object-cover"
-            />
+            <div data-reveal="scale-in" class="w-full h-full">
+              <ScrollImage
+                src="images/story.jfif"
+                alt="Traditional spices and seeraga samba rice used in Dindigul biryani"
+                :width="640"
+                :height="800"
+                class="w-full h-full object-cover"
+              />
+            </div>
           </div>
         </div>
 
@@ -64,16 +68,17 @@ const timeline: TimelinePoint[] = [
           <p
             v-for="(text, idx) in paragraphs"
             :key="idx"
-            class="reveal"
-            :style="{ transitionDelay: `${idx * 100}ms` }"
+            data-reveal="fade-up"
+            :data-delay="idx * 100"
           >
             {{ text }}
           </p>
 
           <!-- Pull Quote -->
           <blockquote
-            class="reveal quote-border pl-5 py-2 my-6 font-heading italic text-xl md:text-2xl text-maroon leading-snug"
-            style="transition-delay: 350ms"
+            data-reveal="fade-up"
+            data-delay="350"
+            class="quote-border pl-5 py-2 my-6 font-heading italic text-xl md:text-2xl text-maroon leading-snug"
           >
             “Good biryani cannot be rushed; it asks for patience, honest spices, and respect for the grain.”
           </blockquote>
@@ -81,16 +86,22 @@ const timeline: TimelinePoint[] = [
       </div>
 
       <!-- 3-Point Timeline (Vertical on Mobile, Horizontal Row on Laptop) -->
-      <div class="mt-12 lg:mt-16 pt-8 border-t border-gold/30">
-        <ol class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div data-reveal="fade-in" class="relative mt-12 lg:mt-16 pt-8 border-t border-gold/30">
+        <!-- Connecting gold line on desktop -->
+        <div
+          class="timeline-line hidden lg:block absolute top-[38px] left-2 right-1/3 h-[2px] bg-gold/50 pointer-events-none"
+          aria-hidden="true"
+        ></div>
+        <ol class="grid grid-cols-1 lg:grid-cols-3 gap-8 relative">
           <li
             v-for="(point, idx) in timeline"
             :key="point.title"
-            class="reveal flex items-start space-x-4"
-            :style="{ transitionDelay: `${idx * 120}ms` }"
+            data-reveal="fade-up"
+            :data-delay="idx * 120"
+            class="flex items-start space-x-4"
           >
             <span
-              class="pop-in flex-shrink-0 w-3.5 h-3.5 rounded-full bg-gold mt-1.5"
+              class="pop-in flex-shrink-0 w-3.5 h-3.5 rounded-full bg-gold mt-1.5 ring-4 ring-cream"
               :style="{ transitionDelay: `${idx * 150}ms` }"
               aria-hidden="true"
             ></span>

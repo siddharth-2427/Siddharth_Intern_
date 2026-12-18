@@ -1,5 +1,12 @@
 <script setup lang="ts">
 const asset = useAssetUrl();
+const { heroOffset } = useParallax();
+
+const headlineWords = [
+  { text: 'Craving', isGold: false },
+  { text: 'real', isGold: false },
+  { text: 'biryani?', isGold: true },
+];
 </script>
 
 <template>
@@ -15,24 +22,37 @@ const asset = useAssetUrl();
         <div class="lg:col-span-6">
           <h1
             id="about-heading"
-            class="reveal font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-charcoal leading-tight"
+            class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-charcoal leading-tight"
           >
-            Craving real <span class="text-goldtext italic">biryani</span>?
+            <span
+              v-for="(word, idx) in headlineWords"
+              :key="word.text"
+              data-reveal="fade-up"
+              :data-delay="idx * 80"
+              class="inline-block mr-3 last:mr-0"
+              :class="word.isGold ? 'text-goldtext italic' : ''"
+            >
+              {{ word.text }}
+            </span>
           </h1>
-          <div class="reveal" style="transition-delay: 100ms">
+
+          <div data-reveal="fade-in" data-delay="260">
             <div class="heading-bar w-16 h-1 bg-gold mt-5 mb-6 rounded-full" aria-hidden="true"></div>
           </div>
+
           <p
-            class="reveal text-base md:text-lg text-charcoal/85 font-light leading-relaxed max-w-xl"
-            style="transition-delay: 150ms"
+            data-reveal="fade-up"
+            data-delay="340"
+            class="text-base md:text-lg text-charcoal/85 font-light leading-relaxed max-w-xl"
           >
             Dindigul-style biryani made with seeraga samba rice and hand-ground spices, the way it has been served for generations.
           </p>
 
           <!-- Decorative non-clickable social icons & scroll indicator -->
           <div
-            class="reveal mt-8 flex items-center space-x-6 text-maroon/75"
-            style="transition-delay: 250ms"
+            data-reveal="fade-up"
+            data-delay="440"
+            class="mt-8 flex items-center space-x-6 text-maroon/75"
             aria-hidden="true"
           >
             <div class="flex items-center space-x-4">
@@ -54,7 +74,7 @@ const asset = useAssetUrl();
             <span class="h-4 w-px bg-charcoal/20"></span>
             <!-- Decorative scroll indicator -->
             <div class="flex items-center space-x-2 text-xs uppercase tracking-widest text-charcoal/70">
-              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <svg class="scroll-bob w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
               <span>Scroll</span>
@@ -62,10 +82,17 @@ const asset = useAssetUrl();
           </div>
         </div>
 
-        <!-- Hero Image Column (eagerly loaded, bleeds right on laptop) -->
+        <!-- Hero Image Column (eagerly loaded, bleeds right on laptop, light parallax) -->
         <div class="lg:col-span-6">
-          <div class="relative lg:-mr-24 xl:-mr-32">
-            <div class="reveal-scale hero-blob overflow-hidden shadow-xl bg-cream aspect-[4/3] lg:aspect-[5/4]">
+          <div
+            class="relative lg:-mr-24 xl:-mr-32"
+            :style="{ transform: `translateY(${heroOffset}px)` }"
+          >
+            <div
+              data-reveal="scale-in"
+              data-delay="150"
+              class="hero-blob hero-blob-animate overflow-hidden shadow-xl bg-cream aspect-[4/3] lg:aspect-[5/4]"
+            >
               <img
                 :src="asset('images/hero-biryani.jpg')"
                 alt="Steaming Dindigul-style seeraga samba biryani served in a traditional pot"

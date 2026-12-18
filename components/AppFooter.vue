@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import { ref } from 'vue';
+
+const FOOTER_IMAGE = 'images/footer-bg.jfif';
+const asset = useAssetUrl();
+const showTexture = ref(true);
+
 const navLinks = [
   { label: 'About', id: 'about' },
   { label: 'Our Food', id: 'our-food' },
@@ -7,54 +13,38 @@ const navLinks = [
   { label: 'Gallery', id: 'gallery' },
   { label: 'Find Us', id: 'find-us' },
 ];
-
-// Footer texture. Change the file name here if yours is different.
-const FOOTER_IMAGE = 'images/footer-bg.jpg';
-
-const asset = useAssetUrl();
-
-// If the image file is missing, hide it and keep the maroon background.
-function hideOnError(event: Event) {
-  (event.target as HTMLImageElement).style.display = 'none';
-}
 </script>
 
 <template>
   <footer class="relative bg-maroondark text-white overflow-hidden focus-on-dark">
-    <!-- Background: solid maroon, spice texture, then a readable gradient on top -->
+    <!-- Background layers: solid maroondark -> drifting texture img -> dark gradient overlay -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
       <div class="absolute inset-0 bg-maroondark"></div>
       <img
+        v-if="showTexture"
         :src="asset(FOOTER_IMAGE)"
         alt=""
         loading="lazy"
         decoding="async"
-        class="absolute inset-0 h-full w-full object-cover object-center opacity-50"
-        @error="hideOnError"
+        class="absolute inset-0 h-full w-full object-cover object-center opacity-50 footer-texture-drift"
+        @error="showTexture = false"
       />
-      <div
-        class="absolute inset-0 bg-gradient-to-t from-maroondark/90 via-maroondark/60 to-maroondark/35"
-      ></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-maroondark/90 via-maroondark/60 to-maroondark/35"></div>
     </div>
 
     <div class="relative max-w-6xl mx-auto px-4 md:px-8 py-12 lg:py-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-center lg:text-left">
         <!-- Column 1: Logo & Tagline -->
-        <div class="lg:col-span-4 reveal">
+        <div data-reveal="fade-up" data-delay="0" class="lg:col-span-4">
           <p class="font-heading text-2xl font-bold tracking-wider text-gold">THALAPAKATTI</p>
-          <p class="mt-2 text-sm text-white/85 font-light">
+          <p class="mt-2 text-sm text-white/90 font-light">
             Dindigul-style seeraga samba biryani, cooked with tradition since 1957.
           </p>
         </div>
 
         <!-- Column 2: Contact -->
-        <div
-          class="lg:col-span-4 reveal text-sm text-white/85 font-light space-y-1.5"
-          style="transition-delay: 100ms"
-        >
-          <p class="text-xs uppercase tracking-widest text-gold font-medium mb-2">
-            Contact (Sample Details)
-          </p>
+        <div data-reveal="fade-up" data-delay="100" class="lg:col-span-4 text-sm text-white/90 font-light space-y-1.5">
+          <p class="text-xs uppercase tracking-widest text-gold font-medium mb-2">Contact (Sample Details)</p>
           <p>No. 00, Sample Street, Chennai 600 000</p>
           <p>+91 00000 00000</p>
           <p>hello@example.com</p>
@@ -62,23 +52,16 @@ function hideOnError(event: Event) {
 
         <!-- Column 3: Menu Links + Decorative Social Icons -->
         <div
-          class="lg:col-span-4 reveal flex flex-col items-center lg:items-end justify-between space-y-6"
-          style="transition-delay: 200ms"
+          data-reveal="fade-up"
+          data-delay="200"
+          class="lg:col-span-4 flex flex-col items-center lg:items-end justify-between space-y-6"
         >
-          <nav
-            aria-label="Footer"
-            class="flex flex-wrap justify-center lg:justify-end gap-x-5 gap-y-2 text-sm text-white/90"
-          >
+          <nav aria-label="Footer" class="flex flex-wrap justify-center lg:justify-end gap-x-5 gap-y-2 text-sm text-white/90">
             <a
               v-for="link in navLinks"
               :key="link.id"
               :href="`#${link.id}`"
-              class="relative py-1 transition-colors hover:text-gold focus-visible:text-gold
-                     after:absolute after:left-0 after:bottom-0 after:h-px after:w-full
-                     after:origin-left after:scale-x-0 after:bg-gold
-                     after:transition-transform after:duration-300
-                     hover:after:scale-x-100 focus-visible:after:scale-x-100
-                     motion-reduce:after:transition-none"
+              class="footer-link hover:text-gold transition-colors py-1"
             >
               {{ link.label }}
             </a>

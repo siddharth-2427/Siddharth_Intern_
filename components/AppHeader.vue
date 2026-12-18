@@ -15,6 +15,8 @@ const navLinks: NavLink[] = [
   { label: 'Find Us', id: 'find-us' },
 ];
 
+const { scrollProgress } = useParallax();
+
 const menuOpen = ref(false);
 const hasShadow = ref(false);
 const activeSection = ref('about');
@@ -92,11 +94,21 @@ onBeforeUnmount(() => {
     class="header-enter sticky top-0 z-50 bg-white/95 backdrop-blur-sm transition-shadow duration-300"
     :class="{ 'shadow-md': hasShadow }"
   >
-    <div class="max-w-6xl mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between">
-      <!-- Wordmark -->
+    <!-- Top Gold Scroll-Progress Bar -->
+    <div
+      class="fixed top-0 left-0 right-0 h-[3px] bg-gold origin-left z-[60] pointer-events-none"
+      :style="{ transform: `scaleX(${scrollProgress})` }"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="max-w-6xl mx-auto px-4 md:px-8 flex items-center justify-between transition-all duration-300"
+      :class="hasShadow ? 'h-14 md:h-16' : 'h-16 md:h-20'"
+    >
+      <!-- Wordmark with single soft gold shimmer on load -->
       <a
         href="#about"
-        class="font-heading text-xl md:text-2xl font-bold tracking-wider text-maroon py-2"
+        class="wordmark-shimmer font-heading text-xl md:text-2xl font-bold tracking-wider text-maroon py-2"
         @click.prevent="handleNavClick('about')"
       >
         THALAPAKATTI
@@ -117,7 +129,7 @@ onBeforeUnmount(() => {
         </a>
       </nav>
 
-      <!-- Mobile Hamburger Button (only allowed button) -->
+      <!-- Mobile Hamburger Button (morphs into X) -->
       <button
         ref="toggleBtnRef"
         type="button"
@@ -127,30 +139,20 @@ onBeforeUnmount(() => {
         aria-controls="mobile-menu"
         @click="toggleMenu"
       >
-        <svg
-          v-if="!menuOpen"
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg
-          v-else
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+        <span class="relative w-6 h-5 flex flex-col justify-between" aria-hidden="true">
+          <span
+            class="block h-0.5 w-6 bg-current rounded-full transition-transform duration-250 origin-center"
+            :class="menuOpen ? 'translate-y-[9px] rotate-45' : ''"
+          ></span>
+          <span
+            class="block h-0.5 w-6 bg-current rounded-full transition-opacity duration-200"
+            :class="menuOpen ? 'opacity-0' : 'opacity-100'"
+          ></span>
+          <span
+            class="block h-0.5 w-6 bg-current rounded-full transition-transform duration-250 origin-center"
+            :class="menuOpen ? '-translate-y-[9px] -rotate-45' : ''"
+          ></span>
+        </span>
       </button>
     </div>
 
@@ -164,12 +166,14 @@ onBeforeUnmount(() => {
     >
       <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col space-y-1 text-base font-medium text-charcoal">
         <a
-          v-for="link in navLinks"
+          v-for="(link, idx) in navLinks"
           :key="link.id"
           :href="`#${link.id}`"
           :tabindex="menuOpen ? 0 : -1"
           :aria-current="activeSection === link.id ? 'location' : undefined"
-          class="min-h-[44px] flex items-center border-b border-cream/80 last:border-b-0 hover:text-maroon"
+          class="min-h-[44px] flex items-center border-b border-cream/80 last:border-b-0 hover:text-maroon transition-all duration-250"
+          :style="{ transitionDelay: menuOpen ? `${idx * 60}ms` : '0ms' }"
+          :class="menuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'"
           @click.prevent="handleNavClick(link.id, true)"
         >
           {{ link.label }}

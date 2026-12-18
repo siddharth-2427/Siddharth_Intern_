@@ -1,6 +1,6 @@
 import { onMounted, onBeforeUnmount } from 'vue';
 
-export function useReveal(selector = '.reveal, .reveal-left, .reveal-right, .reveal-scale, .quote-border') {
+export function useReveal(selector = '[data-reveal], .reveal, .reveal-left, .reveal-right, .reveal-scale, .quote-border') {
   let observer: IntersectionObserver | null = null;
 
   onMounted(() => {
@@ -12,6 +12,13 @@ export function useReveal(selector = '.reveal, .reveal-left, .reveal-right, .rev
       elements.forEach((el) => el.classList.add('visible'));
       return;
     }
+
+    elements.forEach((el) => {
+      const delay = el.getAttribute('data-delay');
+      if (delay) {
+        el.style.transitionDelay = `${delay}ms`;
+      }
+    });
 
     observer = new IntersectionObserver(
       (entries) => {

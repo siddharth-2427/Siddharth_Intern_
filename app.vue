@@ -3,7 +3,7 @@ useReveal();
 </script>
 
 <template>
-  <div class="font-body text-charcoal bg-white antialiased overflow-x-hidden">
+  <div class="page-fade font-body text-charcoal bg-white antialiased overflow-x-hidden">
     <!-- Skip to main content link -->
     <a
       href="#main"

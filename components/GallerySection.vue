@@ -66,12 +66,12 @@ const items: GalleryItem[] = [
     class="scroll-mt-20 py-14 lg:py-24 bg-cream/60 focus:outline-none"
   >
     <div class="max-w-6xl mx-auto px-4 md:px-8">
-      <div class="reveal mb-10 lg:mb-12">
+      <div data-reveal="fade-in" class="mb-10 lg:mb-12">
         <h2
           id="gallery-heading"
-          class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal"
+          class="heading-mask font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal"
         >
-          From Our Kitchen
+          <span class="heading-mask-inner">From Our Kitchen</span>
         </h2>
         <div class="heading-bar w-16 h-1 bg-gold mt-4 mb-4 rounded-full" aria-hidden="true"></div>
         <p class="text-base md:text-lg text-charcoal/80 font-light">
@@ -83,24 +83,33 @@ const items: GalleryItem[] = [
         <li
           v-for="(item, idx) in items"
           :key="item.name"
-          class="reveal group"
-          :style="{ transitionDelay: `${(idx % 4) * 100}ms` }"
+          data-reveal="scale-in"
+          :data-delay="(idx % 4) * 90"
         >
-          <figure class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gold/15 h-full flex flex-col">
+          <figure
+            tabindex="0"
+            class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-gold/15 h-full flex flex-col transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md focus-visible:-translate-y-1 focus-visible:shadow-md"
+          >
             <div class="overflow-hidden aspect-[4/3] bg-cream">
-              <ScrollImage
-                :src="item.image"
-                :alt="item.alt"
-                :width="480"
-                :height="360"
-                img-class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-              />
+              <div class="w-full h-full transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105">
+                <ScrollImage
+                  :src="item.image"
+                  :alt="item.alt"
+                  :width="480"
+                  :height="360"
+                  class="w-full h-full object-cover"
+                />
+              </div>
             </div>
             <figcaption class="p-4 flex-1 flex flex-col">
               <h3 class="font-heading text-lg font-semibold text-charcoal leading-snug">
                 {{ item.name }}
               </h3>
-              <p class="text-xs md:text-sm text-charcoal/80 font-light mt-1.5 leading-relaxed">
+              <div
+                class="w-10 h-0.5 bg-gold mt-1.5 mb-1.5 rounded-full origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                aria-hidden="true"
+              ></div>
+              <p class="text-xs md:text-sm text-charcoal/80 font-light mt-0.5 leading-relaxed">
                 {{ item.description }}
               </p>
             </figcaption>
