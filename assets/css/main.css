@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Organic blob shape for the hero biryani image */
+.hero-blob {
+  border-radius: 58% 42% 45% 55% / 44% 52% 48% 56%;
+}
+
+/* Subtle low-opacity spice/geometric pattern for maroon band */
+.pattern-overlay {
+  background-image: radial-gradient(rgba(212, 165, 55, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Active nav link gold underline on desktop */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: #D4A537;
+  transition: width 0.25s ease;
+}
+.nav-link.active::after,
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%;
+}
+
+/* Mobile slide-down menu transition */
+.mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
+}
+.mobile-menu.open {
+  max-height: 420px;
+  opacity: 1;
+}
+
+/* Accessible focus-visible rings (3px with offset, never removed) */
+:focus-visible {
+  outline: 3px solid #7B1E1E;
+  outline-offset: 3px;
+}
+.focus-on-dark :focus-visible,
+.focus-on-dark:focus-visible {
+  outline: 3px solid #D4A537;
+  outline-offset: 3px;
+}
+
+/* ==================== SUBTLE ANIMATIONS (prefers-reduced-motion: no-preference) ==================== */
+/* Content stays visible if JS fails: hidden starting state only under html.js */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  }
+  html.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Directional variants */
+  html.js .reveal-left {
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  }
+  html.js .reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  html.js .reveal-right {
+    opacity: 0;
+    transform: translateX(24px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  }
+  html.js .reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Scale-in for hero blob */
+  html.js .reveal-scale {
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+  }
+  html.js .reveal-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+    animation: hero-float 8s ease-in-out 0.8s infinite;
+  }
+
+  @keyframes hero-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  /* Header gentle fade-down on first load */
+  .header-enter {
+    animation: header-fade-down 0.55s ease-out both;
+  }
+  @keyframes header-fade-down {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Gold underline bar grows from 0 to full width */
+  html.js .heading-bar {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.6s ease-out 0.15s;
+  }
+  html.js .heading-bar-center {
+    transform-origin: center center;
+  }
+  html.js .visible .heading-bar,
+  html.js .heading-bar.visible {
+    transform: scaleX(1);
+  }
+
+  /* Gold plus icons & timeline dots pop in */
+  html.js .pop-in {
+    opacity: 0;
+    transform: scale(0.75);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  html.js .visible .pop-in,
+  html.js .pop-in.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Pull quote gold border growing top to bottom */
+  html.js .quote-border {
+    position: relative;
+  }
+  html.js .quote-border::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: #D4A537;
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 0.7s ease-out 0.15s;
+  }
+  html.js .quote-border.visible::before {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .nav-link::after,
+  .mobile-menu {
+    transition: none;
+  }
+  .quote-border {
+    border-left: 4px solid #D4A537;
+  }
+}

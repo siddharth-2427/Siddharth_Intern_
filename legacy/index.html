@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thalapakatti | Dindigul Biryani Since 1957</title>
+  <meta name="description"
+    content="Thalapakatti — Dindigul-style biryani made with seeraga samba rice and hand-ground spices, served since 1957." />
+
+  <!-- Google Fonts: Playfair Display, Poppins, Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: '#7B1E1E',
+            maroondark: '#4A0F0F',
+            gold: '#D4A537',
+            cream: '#FFF8EC',
+            charcoal: '#2B2B2B',
+          },
+          fontFamily: {
+            heading: ['"Playfair Display"', '"Noto Sans Tamil"', 'serif'],
+            body: ['"Poppins"', '"Noto Sans Tamil"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Organic blob shape for the hero biryani image */
+    .hero-blob {
+      border-radius: 58% 42% 45% 55% / 44% 52% 48% 56%;
+    }
+
+    /* Subtle low-opacity spice/geometric pattern for maroon band */
+    .pattern-overlay {
+      background-image: radial-gradient(rgba(212, 165, 55, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Active nav link gold underline on desktop */
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background-color: #D4A537;
+      transition: width 0.25s ease;
+    }
+
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile slide-down menu transition */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
+      opacity: 0;
+    }
+
+    #mobile-menu.open {
+      max-height: 360px;
+      opacity: 1;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .nav-link::after,
+      #mobile-menu {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-body text-charcoal bg-white antialiased overflow-x-hidden">
+
+  <!-- ==================== 1. HEADER / NAV ==================== -->
+  <header id="site-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm transition-shadow duration-300">
+    <div class="max-w-6xl mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between">
+      <!-- Wordmark -->
+      <a href="#about" class="font-heading text-xl md:text-2xl font-bold tracking-wider text-maroon">
+        THALAPAKATTI
+      </a>
+
+      <!-- Desktop Navigation (lg:) -->
+      <nav aria-label="Primary Navigation"
+        class="hidden lg:flex items-center space-x-8 text-sm font-medium text-charcoal">
+        <a href="#about" class="nav-link active hover:text-maroon transition-colors">About</a>
+        <a href="#our-food" class="nav-link hover:text-maroon transition-colors">Our Food</a>
+        <a href="#story" class="nav-link hover:text-maroon transition-colors">Our Story</a>
+        <a href="#signature-dishes" class="nav-link hover:text-maroon transition-colors">Signature Dishes</a>
+        <a href="#find-us" class="nav-link hover:text-maroon transition-colors">Find Us</a>
+      </nav>
+
+      <!-- Mobile Hamburger Icon (no <button> element) -->
+      <span id="menu-toggle" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="mobile-menu" class="lg:hidden p-2 -mr-2 text-maroon cursor-pointer select-none">
+        <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </span>
+    </div>
+
+    <!-- Mobile Slide-Down Menu -->
+    <nav id="mobile-menu" aria-label="Mobile Navigation" class="lg:hidden bg-white border-t border-cream">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col space-y-3 text-base font-medium text-charcoal">
+        <a href="#about" class="mobile-nav-link py-2 border-b border-cream/80 hover:text-maroon">About</a>
+        <a href="#our-food" class="mobile-nav-link py-2 border-b border-cream/80 hover:text-maroon">Our Food</a>
+        <a href="#story" class="mobile-nav-link py-2 border-b border-cream/80 hover:text-maroon">Our Story</a>
+        <a href="#signature-dishes" class="mobile-nav-link py-2 border-b border-cream/80 hover:text-maroon">Signature
+          Dishes</a>
+        <a href="#find-us" class="mobile-nav-link py-2 hover:text-maroon">Find Us</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO ==================== -->
+    <section id="about" class="scroll-mt-20 relative overflow-hidden py-14 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Text Column -->
+          <div class="lg:col-span-6 reveal">
+            <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-charcoal leading-tight">
+              Craving real <span class="text-gold italic">biryani</span>?
+            </h1>
+            <div class="w-16 h-1 bg-gold mt-5 mb-6 rounded-full"></div>
+            <p class="text-base md:text-lg text-charcoal/80 font-light leading-relaxed max-w-xl">
+              Dindigul-style biryani made with seeraga samba rice and hand-ground spices, the way it has been served for
+              generations.
+            </p>
+
+            <!-- Decorative non-clickable social icons & scroll indicator -->
+            <div class="mt-8 flex items-center space-x-6 text-maroon/70">
+              <div class="flex items-center space-x-4" aria-hidden="true">
+                <!-- Instagram -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                <!-- Facebook -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+                <!-- X -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path d="M4 4l16 16M20 4L4 20" />
+                </svg>
+              </div>
+              <span class="h-4 w-px bg-charcoal/20" aria-hidden="true"></span>
+              <!-- Decorative scroll indicator -->
+              <div class="flex items-center space-x-2 text-xs uppercase tracking-widest text-charcoal/60"
+                aria-hidden="true">
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+                <span>Scroll</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image Column (bleeds right on laptop) -->
+          <div class="lg:col-span-6 reveal">
+            <div class="relative lg:-mr-24 xl:-mr-32">
+              <div class="hero-blob overflow-hidden shadow-xl bg-cream aspect-[4/3] lg:aspect-[5/4]">
+                <img src="images/hero-biriyani.jpg"
+                  alt="Steaming Dindigul-style seeraga samba biryani served in a traditional pot"
+                  class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. OUR FOOD ==================== -->
+    <section id="our-food" class="scroll-mt-20 py-14 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Left: Large Rounded Image -->
+          <div class="lg:col-span-6 reveal">
+            <div class="overflow-hidden rounded-[2.5rem] shadow-lg bg-cream aspect-[4/3]">
+              <img src="images/our-food.jpg" alt="Traditional Dindigul biryani spread with starters and accompaniments"
+                loading="lazy" class="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          <!-- Right: Heading & Three Items -->
+          <div class="lg:col-span-6 reveal">
+            <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal tracking-wide">
+              OUR FOOD
+            </h2>
+            <div class="w-16 h-1 bg-gold mt-4 mb-8 rounded-full"></div>
+
+            <ul class="space-y-6">
+              <li class="flex items-start space-x-4">
+                <span
+                  class="flex-shrink-0 w-8 h-8 rounded-full bg-gold/15 text-gold flex items-center justify-center mt-0.5"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+                <p class="text-charcoal/85 font-light leading-relaxed">
+                  <strong class="font-semibold text-charcoal">Biryani's:</strong> Chicken, mutton and special varieties
+                  cooked dum style with seeraga samba rice.
+                </p>
+              </li>
+
+              <li class="flex items-start space-x-4">
+                <span
+                  class="flex-shrink-0 w-8 h-8 rounded-full bg-gold/15 text-gold flex items-center justify-center mt-0.5"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+                <p class="text-charcoal/85 font-light leading-relaxed">
+                  <strong class="font-semibold text-charcoal">Starters:</strong> Pepper chicken, chicken 65 and other
+                  spicy favourites.
+                </p>
+              </li>
+
+              <li class="flex items-start space-x-4">
+                <span
+                  class="flex-shrink-0 w-8 h-8 rounded-full bg-gold/15 text-gold flex items-center justify-center mt-0.5"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+                <p class="text-charcoal/85 font-light leading-relaxed">
+                  <strong class="font-semibold text-charcoal">Meals &amp; Combos:</strong> Biryani combos served with
+                  raita, brinjal curry and egg.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. OUR STORY, SINCE 1957 ==================== -->
+    <section id="story" class="scroll-mt-20 bg-cream py-14 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <div class="reveal mb-10 lg:mb-12">
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal">
+            Our Story, Since 1957
+          </h2>
+          <div class="w-16 h-1 bg-gold mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Story Image -->
+          <div class="lg:col-span-5 reveal">
+            <div class="overflow-hidden rounded-2xl shadow-md bg-white aspect-[4/5] md:aspect-[4/3] lg:aspect-[4/5]">
+              <img src="images/story.jpg" alt="Traditional spices and seeraga samba rice used in Dindigul biryani"
+                loading="lazy" class="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          <!-- Editorial Copy & Pull Quote -->
+          <div class="lg:col-span-7 space-y-5 text-charcoal/85 font-light leading-relaxed reveal">
+            <p>
+              What began as a small, unassuming eatery in the town of Dindigul in 1957 was built on a simple idea: serve
+              honest, flavourful biryani cooked fresh every day. Locals gathered around modest tables for a plate that
+              felt both comforting and unmistakable.
+            </p>
+            <p>
+              At the heart of the kitchen was a signature masala, roasted and ground by hand using whole spices. Rather
+              than relying on shortcuts, each batch was prepared to balance warmth, aroma, and depth without
+              overpowering the meat.
+            </p>
+            <p>
+              Equally important was the choice of grain. Short-grain seeraga samba rice—prized in Tamil Nadu for its
+              delicate fragrance and ability to absorb spice—gave the biryani its distinct texture and character,
+              setting it apart from long-grain styles.
+            </p>
+            <p>
+              Over the decades, kitchens grew and new dining rooms opened, yet the core recipe has remained unchanged.
+              Every pot is still layered, sealed, and cooked slowly so that each serving tastes much like it did in the
+              beginning.
+            </p>
+
+            <!-- Pull Quote -->
+            <blockquote
+              class="border-l-4 border-gold pl-5 py-2 my-6 font-heading italic text-xl md:text-2xl text-maroon leading-snug">
+              “Good biryani cannot be rushed; it asks for patience, honest spices, and respect for the grain.”
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- 3-Point Timeline (Vertical on Mobile, Horizontal Row on Laptop) -->
+        <div class="mt-12 lg:mt-16 pt-8 border-t border-gold/30 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="flex items-start space-x-4">
+              <span class="flex-shrink-0 w-3.5 h-3.5 rounded-full bg-gold mt-1.5" aria-hidden="true"></span>
+              <div>
+                <h3 class="font-heading text-lg font-semibold text-charcoal">1957: The first shop</h3>
+                <p class="text-sm text-charcoal/75 font-light mt-1">
+                  Humble beginnings in Dindigul, serving freshly cooked dum biryani to the local community.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <span class="flex-shrink-0 w-3.5 h-3.5 rounded-full bg-gold mt-1.5" aria-hidden="true"></span>
+              <div>
+                <h3 class="font-heading text-lg font-semibold text-charcoal">Growing years</h3>
+                <p class="text-sm text-charcoal/75 font-light mt-1">
+                  Word of the seeraga samba biryani spread across towns while the hand-ground masala stayed true.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <span class="flex-shrink-0 w-3.5 h-3.5 rounded-full bg-gold mt-1.5" aria-hidden="true"></span>
+              <div>
+                <h3 class="font-heading text-lg font-semibold text-charcoal">Today</h3>
+                <p class="text-sm text-charcoal/75 font-light mt-1">
+                  Continuing the same Dindigul tradition for families and biryani lovers every day.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SIGNATURE DISHES ==================== -->
+    <section id="signature-dishes"
+      class="scroll-mt-20 relative bg-maroon pattern-overlay py-14 lg:py-24 pb-24 lg:pb-32 text-white">
+      <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <!-- Centered Heading -->
+        <div class="text-center reveal mb-12">
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide text-white">
+            SIGNATURE DISHES
+          </h2>
+          <div class="w-16 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- 4-Card Grid: 1 col mobile, 2 cols md:, 4 cols xl: -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-7">
+          <!-- Dish 1 -->
+          <article class="reveal relative rounded-2xl overflow-hidden shadow-xl aspect-[3/4] bg-maroondark">
+            <img src="images/dish-1.jpg" alt="Chicken Dum Biryani made with seeraga samba rice" loading="lazy"
+              class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <h3 class="font-heading text-2xl font-semibold text-white">Chicken Dum Biryani</h3>
+              <p class="text-sm text-white/85 font-light mt-2 leading-relaxed">
+                Tender chicken slow-cooked with fragrant seeraga samba rice and freshly ground Dindigul spices.
+              </p>
+            </div>
+          </article>
+
+          <!-- Dish 2 -->
+          <article class="reveal relative rounded-2xl overflow-hidden shadow-xl aspect-[3/4] bg-maroondark">
+            <img src="images/dish-2.jpg" alt="Mutton Biryani cooked in traditional Dindigul style" loading="lazy"
+              class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <h3 class="font-heading text-2xl font-semibold text-white">Mutton Biryani</h3>
+              <p class="text-sm text-white/85 font-light mt-2 leading-relaxed">
+                Succulent mutton pieces layered with spiced stock and short-grain rice, sealed and steamed on dum.
+              </p>
+            </div>
+          </article>
+
+          <!-- Dish 3 -->
+          <article class="reveal relative rounded-2xl overflow-hidden shadow-xl aspect-[3/4] bg-maroondark">
+            <img src="images/dish-3.jpg" alt="Pepper Chicken starter tossed with crushed black pepper" loading="lazy"
+              class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <h3 class="font-heading text-2xl font-semibold text-white">Pepper Chicken</h3>
+              <p class="text-sm text-white/85 font-light mt-2 leading-relaxed">
+                Pan-roasted chicken tossed with freshly cracked black pepper, curry leaves, and shallots.
+              </p>
+            </div>
+          </article>
+
+          <!-- Dish 4 -->
+          <article class="reveal relative rounded-2xl overflow-hidden shadow-xl aspect-[3/4] bg-maroondark">
+            <img src="images/dish-4.jpg" alt="Crispy spiced Chicken 65 starter" loading="lazy"
+              class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <h3 class="font-heading text-2xl font-semibold text-white">Chicken 65</h3>
+              <p class="text-sm text-white/85 font-light mt-2 leading-relaxed">
+                Crisp, spiced boneless bites finished with fried curry leaves and a squeeze of lime.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Curved bottom edge transitioning into white section below -->
+      <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none" aria-hidden="true">
+        <svg class="relative block w-full h-10 md:h-16 text-white" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M0,0 C300,110 900,110 1200,0 L1200,120 L0,120 Z" fill="currentColor"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== 6. FIND US ==================== -->
+    <section id="find-us" class="scroll-mt-20 py-14 lg:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <div class="reveal mb-10">
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal">
+            Find Us
+          </h2>
+          <div class="w-16 h-1 bg-gold mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Maroon Rounded Info Card -->
+          <div
+            class="lg:col-span-7 reveal bg-maroon text-white rounded-2xl p-8 md:p-10 shadow-lg flex flex-col justify-between">
+            <div class="space-y-5">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-gold font-medium">Address</p>
+                <p class="mt-1 text-base md:text-lg font-light">No. 00, Sample Street, Chennai, Tamil Nadu 600 000</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-gold font-medium">Phone</p>
+                <p class="mt-1 text-base md:text-lg font-light">+91 00000 00000</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-gold font-medium">Email</p>
+                <p class="mt-1 text-base md:text-lg font-light">hello@example.com</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-gold font-medium">Opening Hours</p>
+                <p class="mt-1 text-base md:text-lg font-light">Daily, 11:00 AM to 10:30 PM</p>
+              </div>
+            </div>
+            <p class="mt-8 pt-4 border-t border-white/15 text-xs text-white/70 italic">
+              Details shown are placeholders.
+            </p>
+          </div>
+
+          <!-- Decorative Cream Card -->
+          <div
+            class="lg:col-span-5 reveal bg-cream rounded-2xl p-8 md:p-10 flex flex-col items-center justify-center text-center border border-gold/25">
+            <div class="w-14 h-14 rounded-full bg-gold/15 text-maroon flex items-center justify-center mb-5"
+              aria-hidden="true">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.25" />
+              </svg>
+            </div>
+            <p class="font-heading text-2xl md:text-3xl font-semibold text-maroon">
+              Come hungry. Leave happy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="relative bg-maroondark text-white overflow-hidden">
+    <!-- Optional spice texture at low opacity; falls back cleanly to dark maroon gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-maroondark via-maroondark to-maroon/80 pointer-events-none"
+      aria-hidden="true"></div>
+    <img src="images/footer-bg.jxl" alt="" loading="lazy" onerror="this.style.display='none'"
+      class="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none" aria-hidden="true" />
+
+    <div class="relative max-w-6xl mx-auto px-4 md:px-8 py-12 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-center lg:text-left">
+        <!-- Column 1: Logo & Tagline -->
+        <div class="lg:col-span-4">
+          <p class="font-heading text-2xl font-bold tracking-wider text-gold">THALAPAKATTI</p>
+          <p class="mt-2 text-sm text-white/75 font-light">
+            Dindigul-style seeraga samba biryani, cooked with tradition since 1957.
+          </p>
+        </div>
+
+        <!-- Column 2: Contact -->
+        <div class="lg:col-span-4 text-sm text-white/80 font-light space-y-1.5">
+          <p class="text-xs uppercase tracking-widest text-gold font-medium mb-2">Contact (Sample)</p>
+          <p>No. 00, Sample Street, Chennai 600 000</p>
+          <p>+91 00000 00000</p>
+          <p>hello@example.com</p>
+        </div>
+
+        <!-- Column 3: Menu Links + Decorative Social Icons -->
+        <div class="lg:col-span-4 flex flex-col items-center lg:items-end justify-between space-y-6">
+          <nav aria-label="Footer Navigation"
+            class="flex flex-wrap justify-center lg:justify-end gap-x-5 gap-y-2 text-sm text-white/80">
+            <a href="#about" class="hover:text-gold transition-colors">About</a>
+            <a href="#our-food" class="hover:text-gold transition-colors">Our Food</a>
+            <a href="#story" class="hover:text-gold transition-colors">Our Story</a>
+            <a href="#signature-dishes" class="hover:text-gold transition-colors">Signature Dishes</a>
+            <a href="#find-us" class="hover:text-gold transition-colors">Find Us</a>
+          </nav>
+
+          <!-- Decorative non-clickable social icons -->
+          <div class="flex items-center space-x-4 text-white/70" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path d="M4 4l16 16M20 4L4 20" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/15 text-center text-xs text-white/60">
+        © 2026 Thalapakatti. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      const header = document.getElementById('site-header');
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+      const desktopLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('main section[id]');
+
+      // 1. Mobile menu toggle
+      function toggleMenu(forceClose) {
+        const isOpen = mobileMenu.classList.contains('open');
+        const shouldOpen = forceClose === true ? false : !isOpen;
+        mobileMenu.classList.toggle('open', shouldOpen);
+        menuToggle.setAttribute('aria-expanded', String(shouldOpen));
+        iconHamburger.classList.toggle('hidden', shouldOpen);
+        iconClose.classList.toggle('hidden', !shouldOpen);
+      }
+
+      menuToggle.addEventListener('click', function () {
+        toggleMenu();
+      });
+
+      menuToggle.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleMenu();
+        }
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggleMenu(true);
+        });
+      });
+
+      // 2. Add shadow to header after scrolling past 20px
+      function onScroll() {
+        if (window.scrollY > 20) {
+          header.classList.add('shadow-md');
+        } else {
+          header.classList.remove('shadow-md');
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 3. IntersectionObserver for .reveal fade-in animations
+      const revealEls = document.querySelectorAll('.reveal');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      } else {
+        const revealObserver = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      }
+
+      // 4. Highlight active nav link based on section in view
+      if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                desktopLinks.forEach(function (link) {
+                  link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-40% 0px -50% 0px' }
+        );
+        sections.forEach(function (section) {
+          navObserver.observe(section);
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
