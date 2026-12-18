@@ -17,6 +17,7 @@ useReveal();
     <main id="main" tabindex="-1" class="focus:outline-none">
       <HeroSection />
       <OurFoodSection />
+      <MarqueeStrip />
       <StorySection />
       <SignatureDishes />
       <GallerySection />

@@ -17,6 +17,13 @@ const navLinks = [
 
 <template>
   <footer class="relative bg-maroondark text-white overflow-hidden focus-on-dark">
+    <!-- Top animated wave divider -->
+    <div class="wave-drift relative -left-4 -right-4 overflow-hidden leading-none pointer-events-none z-10" aria-hidden="true">
+      <svg class="relative block w-[106%] h-6 md:h-10 text-white" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0,0 L1200,0 L1200,40 C900,110 300,110 0,40 Z" fill="currentColor"></path>
+      </svg>
+    </div>
+
     <!-- Background layers: solid maroondark -> drifting texture img -> dark gradient overlay -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
       <div class="absolute inset-0 bg-maroondark"></div>
@@ -36,14 +43,19 @@ const navLinks = [
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-center lg:text-left">
         <!-- Column 1: Logo & Tagline -->
         <div data-reveal="fade-up" data-delay="0" class="lg:col-span-4">
-          <p class="font-heading text-2xl font-bold tracking-wider text-gold">THALAPAKATTI</p>
+          <p
+            data-reveal="fade-in"
+            class="footer-logo-shimmer relative inline-block overflow-hidden font-heading text-2xl font-bold tracking-wider text-gold"
+          >
+            THALAPAKATTI
+          </p>
           <p class="mt-2 text-sm text-white/90 font-light">
             Dindigul-style seeraga samba biryani, cooked with tradition since 1957.
           </p>
         </div>
 
         <!-- Column 2: Contact -->
-        <div data-reveal="fade-up" data-delay="100" class="lg:col-span-4 text-sm text-white/90 font-light space-y-1.5">
+        <div data-reveal="fade-up" data-delay="120" class="lg:col-span-4 text-sm text-white/90 font-light space-y-1.5">
           <p class="text-xs uppercase tracking-widest text-gold font-medium mb-2">Contact (Sample Details)</p>
           <p>No. 00, Sample Street, Chennai 600 000</p>
           <p>+91 00000 00000</p>
@@ -53,7 +65,7 @@ const navLinks = [
         <!-- Column 3: Menu Links + Decorative Social Icons -->
         <div
           data-reveal="fade-up"
-          data-delay="200"
+          data-delay="240"
           class="lg:col-span-4 flex flex-col items-center lg:items-end justify-between space-y-6"
         >
           <nav aria-label="Footer" class="flex flex-wrap justify-center lg:justify-end gap-x-5 gap-y-2 text-sm text-white/90">

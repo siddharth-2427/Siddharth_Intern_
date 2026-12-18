@@ -1,7 +1,6 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 
 export function useParallax() {
-  const scrollProgress = ref(0);
   const heroOffset = ref(0);
   const storyOffset = ref(0);
 
@@ -12,10 +11,6 @@ export function useParallax() {
     rafId = null;
     if (isDisabled) return;
 
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    scrollProgress.value = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
-
-    // Disable parallax on touch devices and screens narrower than 768px
     const isTouchOrMobile =
       window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
     if (isTouchOrMobile) {
@@ -28,7 +23,7 @@ export function useParallax() {
     if (heroEl) {
       const rect = heroEl.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < window.innerHeight) {
-        heroOffset.value = Math.round(window.scrollY * 0.05 * 10) / 10;
+        heroOffset.value = Math.round(window.scrollY * 0.1 * 10) / 10;
       }
     }
 
@@ -36,8 +31,8 @@ export function useParallax() {
     if (storyEl) {
       const rect = storyEl.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < window.innerHeight) {
-        const centerOffset = rect.top - window.innerHeight * 0.3;
-        storyOffset.value = Math.max(-20, Math.min(20, Math.round(centerOffset * -0.04 * 10) / 10));
+        const centerOffset = rect.top - window.innerHeight * 0.35;
+        storyOffset.value = Math.max(-28, Math.min(28, Math.round(centerOffset * -0.08 * 10) / 10));
       }
     }
   }
@@ -67,7 +62,6 @@ export function useParallax() {
   });
 
   return {
-    scrollProgress,
     heroOffset,
     storyOffset,
   };

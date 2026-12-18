@@ -6,6 +6,8 @@ interface SignatureDish {
   alt: string;
 }
 
+const headingChars = 'SIGNATURE DISHES'.split('');
+
 const dishes: SignatureDish[] = [
   {
     name: 'Chicken Dum Biryani',
@@ -32,6 +34,9 @@ const dishes: SignatureDish[] = [
     alt: 'Crispy spiced Chicken 65 starter',
   },
 ];
+
+const { tiltStyle, onPointerMove, onPointerLeave } = useTilt(8);
+const activeCard = ref<number | null>(null);
 </script>
 
 <template>
@@ -39,44 +44,54 @@ const dishes: SignatureDish[] = [
     id="signature-dishes"
     tabindex="-1"
     aria-labelledby="signature-dishes-heading"
-    class="scroll-mt-20 relative bg-maroon pattern-overlay pattern-drift py-14 lg:py-24 pb-24 lg:pb-32 text-white overflow-hidden focus:outline-none focus-on-dark"
+    class="scroll-mt-20 relative bg-maroon pattern-overlay pattern-drift py-14 lg:py-24 pb-24 lg:pb-32 text-white overflow-hidden transition-colors duration-700 focus:outline-none focus-on-dark"
   >
     <div class="max-w-6xl mx-auto px-4 md:px-8">
       <!-- Centered Heading -->
       <div data-reveal="fade-in" class="text-center mb-12">
         <h2
           id="signature-dishes-heading"
-          class="heading-mask font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide text-white"
+          data-reveal="split-text"
+          class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide text-white overflow-hidden"
         >
-          <span class="heading-mask-inner">SIGNATURE DISHES</span>
+          <span
+            v-for="(ch, i) in headingChars"
+            :key="i"
+            class="split-char"
+          >{{ ch === ' ' ? '\u00A0' : ch }}</span>
         </h2>
         <div class="heading-bar heading-bar-center w-16 h-1 bg-gold mx-auto mt-4 rounded-full" aria-hidden="true"></div>
       </div>
 
-      <!-- 4-Card Grid: 1 col mobile, 2 cols md:, 4 cols xl: -->
+      <!-- 4-Card Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-7">
         <article
           v-for="(dish, idx) in dishes"
           :key="dish.name"
           tabindex="0"
-          data-reveal="fade-up"
+          data-reveal="rotate-in"
           :data-delay="idx * 120"
-          class="group relative rounded-2xl overflow-hidden shadow-xl aspect-[3/4] bg-maroondark focus-on-dark transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl focus-visible:-translate-y-1.5 focus-visible:shadow-2xl"
+          :style="activeCard === idx ? tiltStyle : undefined"
+          class="group relative rounded-2xl overflow-hidden shadow-xl aspect-[3/4] bg-maroondark focus-on-dark transition-shadow duration-300 hover:shadow-2xl focus-visible:shadow-2xl"
+          @pointerenter="activeCard = idx"
+          @pointermove="onPointerMove"
+          @pointerleave="onPointerLeave(); activeCard = null"
         >
-          <div class="w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.06] group-focus-visible:scale-[1.06]">
+          <div class="w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.08] group-focus-visible:scale-[1.08]">
             <ScrollImage
               :src="dish.image"
               :alt="dish.alt"
               :width="600"
               :height="800"
-              class="w-full h-full object-cover"
+              img-class="w-full h-full object-cover"
             />
           </div>
           <div
             class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent transition-colors duration-300 group-hover:from-black/95 group-focus-visible:from-black/95"
             aria-hidden="true"
           ></div>
-          <div class="absolute bottom-0 left-0 right-0 p-6 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
+          <div class="card-shine" aria-hidden="true"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-focus-visible:-translate-y-1.5">
             <h3 class="font-heading text-2xl font-semibold text-white">{{ dish.name }}</h3>
             <p class="text-sm text-white/90 font-light mt-2 leading-relaxed">{{ dish.description }}</p>
           </div>

@@ -15,7 +15,7 @@ const navLinks: NavLink[] = [
   { label: 'Find Us', id: 'find-us' },
 ];
 
-const { scrollProgress } = useParallax();
+const { scrollProgress } = useScrollProgress();
 
 const menuOpen = ref(false);
 const hasShadow = ref(false);
@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
       class="max-w-6xl mx-auto px-4 md:px-8 flex items-center justify-between transition-all duration-300"
       :class="hasShadow ? 'h-14 md:h-16' : 'h-16 md:h-20'"
     >
-      <!-- Wordmark with single soft gold shimmer on load -->
+      <!-- Wordmark with shimmer on load and hover -->
       <a
         href="#about"
         class="wordmark-shimmer font-heading text-xl md:text-2xl font-bold tracking-wider text-maroon py-2"

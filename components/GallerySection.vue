@@ -6,6 +6,8 @@ interface GalleryItem {
   alt: string;
 }
 
+const headingChars = 'From Our Kitchen'.split('');
+
 const items: GalleryItem[] = [
   {
     name: 'Mutton Chukka',
@@ -63,15 +65,20 @@ const items: GalleryItem[] = [
     id="gallery"
     tabindex="-1"
     aria-labelledby="gallery-heading"
-    class="scroll-mt-20 py-14 lg:py-24 bg-cream/60 focus:outline-none"
+    class="scroll-mt-20 py-14 lg:py-24 bg-cream/60 transition-colors duration-700 focus:outline-none"
   >
     <div class="max-w-6xl mx-auto px-4 md:px-8">
       <div data-reveal="fade-in" class="mb-10 lg:mb-12">
         <h2
           id="gallery-heading"
-          class="heading-mask font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal"
+          data-reveal="split-text"
+          class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal overflow-hidden"
         >
-          <span class="heading-mask-inner">From Our Kitchen</span>
+          <span
+            v-for="(ch, i) in headingChars"
+            :key="i"
+            class="split-char"
+          >{{ ch === ' ' ? '\u00A0' : ch }}</span>
         </h2>
         <div class="heading-bar w-16 h-1 bg-gold mt-4 mb-4 rounded-full" aria-hidden="true"></div>
         <p class="text-base md:text-lg text-charcoal/80 font-light">
@@ -84,25 +91,29 @@ const items: GalleryItem[] = [
           v-for="(item, idx) in items"
           :key="item.name"
           data-reveal="scale-in"
-          :data-delay="(idx % 4) * 90"
+          :data-delay="(idx % 4) * 100"
         >
           <figure
             tabindex="0"
             class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-gold/15 h-full flex flex-col transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md focus-visible:-translate-y-1 focus-visible:shadow-md"
           >
-            <div class="overflow-hidden aspect-[4/3] bg-cream">
-              <div class="w-full h-full transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105">
+            <div class="relative overflow-hidden aspect-[4/3] bg-cream">
+              <div class="ken-burns-slow w-full h-full transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105">
                 <ScrollImage
                   :src="item.image"
                   :alt="item.alt"
                   :width="480"
                   :height="360"
-                  class="w-full h-full object-cover"
+                  img-class="w-full h-full object-cover"
                 />
               </div>
+              <div
+                class="absolute inset-0 bg-maroon/25 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 pointer-events-none"
+                aria-hidden="true"
+              ></div>
             </div>
             <figcaption class="p-4 flex-1 flex flex-col">
-              <h3 class="font-heading text-lg font-semibold text-charcoal leading-snug">
+              <h3 class="font-heading text-lg font-semibold text-charcoal leading-snug transition-transform duration-300 group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5">
                 {{ item.name }}
               </h3>
               <div
