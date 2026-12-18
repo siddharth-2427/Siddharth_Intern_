@@ -33,7 +33,7 @@ jobs:
       - name: Generate static site
         run: npx nuxt generate
         env:
-          NUXT_APP_BASE_URL: /Siddharth_Intern/
+          NUXT_APP_BASE_URL: /Siddharth_Intern_/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
