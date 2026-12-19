@@ -1,9 +1,9 @@
 <script setup lang="ts">
-useReveal();
+useSmoothScroll();
 </script>
 
 <template>
-  <div class="page-fade font-body text-charcoal bg-white antialiased overflow-x-hidden">
+  <div class="font-body text-charcoal bg-white antialiased overflow-x-hidden">
     <!-- Skip to main content link -->
     <a
       href="#main"
@@ -16,12 +16,22 @@ useReveal();
 
     <main id="main" tabindex="-1" class="focus:outline-none">
       <HeroSection />
+      <ScenesSceneA />
+      <ScenesSceneB />
+      <ScenesSceneC />
+      <ScenesSceneD />
       <OurFoodSection />
+      <FactsBento />
+      <StatementStrip />
       <MarqueeStrip />
       <StorySection />
+      <ScenesTwoWays />
+      <ScenesTextMoment />
       <SignatureDishes />
       <GallerySection />
+      <ScenesStepperClose />
       <FindUs />
+      <ClosingStatement />
     </main>
 
     <AppFooter />

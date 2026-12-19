@@ -1,12 +1,12 @@
 <script setup lang="ts">
+import { ref } from 'vue';
+
 interface GalleryItem {
   name: string;
   description: string;
   image: string;
   alt: string;
 }
-
-const headingChars = 'From Our Kitchen'.split('');
 
 const items: GalleryItem[] = [
   {
@@ -58,29 +58,81 @@ const items: GalleryItem[] = [
     alt: 'Fresh Onion Raita served in a bowl',
   },
 ];
+
+const sectionRef = ref<HTMLElement | null>(null);
+
+useGsapContext(({ gsap, isReduced, isDesktop }) => {
+  if (isReduced || !sectionRef.value) return;
+
+  gsap.from('.gallery-heading-line', {
+    yPercent: 115,
+    opacity: 0,
+    duration: 0.7,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: sectionRef.value,
+      start: 'top 85%',
+      once: true,
+    },
+  });
+
+  gsap.from('.gallery-bar', {
+    scaleX: 0,
+    duration: 0.6,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: sectionRef.value,
+      start: 'top 85%',
+      once: true,
+    },
+  });
+
+  gsap.from('.gallery-card', {
+    y: 40,
+    scale: 0.92,
+    opacity: 0,
+    duration: 0.65,
+    stagger: 0.08,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: sectionRef.value,
+      start: 'top 80%',
+      once: true,
+    },
+  });
+
+  if (isDesktop) {
+    gsap.to('.gallery-col-offset', {
+      y: -36,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: sectionRef.value,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+  }
+});
 </script>
 
 <template>
   <section
     id="gallery"
+    ref="sectionRef"
     tabindex="-1"
     aria-labelledby="gallery-heading"
-    class="scroll-mt-20 py-14 lg:py-24 bg-cream/60 transition-colors duration-700 focus:outline-none"
+    class="scroll-mt-20 py-14 lg:py-24 bg-cream/60 focus:outline-none"
   >
     <div class="max-w-6xl mx-auto px-4 md:px-8">
-      <div data-reveal="fade-in" class="mb-10 lg:mb-12">
+      <div class="mb-10 lg:mb-12">
         <h2
           id="gallery-heading"
-          data-reveal="split-text"
           class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-charcoal overflow-hidden"
         >
-          <span
-            v-for="(ch, i) in headingChars"
-            :key="i"
-            class="split-char"
-          >{{ ch === ' ' ? '\u00A0' : ch }}</span>
+          <span class="gallery-heading-line inline-block">From Our Kitchen</span>
         </h2>
-        <div class="heading-bar w-16 h-1 bg-gold mt-4 mb-4 rounded-full" aria-hidden="true"></div>
+        <div class="gallery-bar heading-bar w-16 h-1 bg-gold mt-4 mb-4 rounded-full" aria-hidden="true"></div>
         <p class="text-base md:text-lg text-charcoal/80 font-light">
           More of what's on the table at Thalapakatti.
         </p>
@@ -90,15 +142,15 @@ const items: GalleryItem[] = [
         <li
           v-for="(item, idx) in items"
           :key="item.name"
-          data-reveal="scale-in"
-          :data-delay="(idx % 4) * 100"
+          class="gallery-card"
+          :class="idx % 2 === 1 ? 'lg:mt-10 gallery-col-offset' : ''"
         >
           <figure
             tabindex="0"
             class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-gold/15 h-full flex flex-col transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md focus-visible:-translate-y-1 focus-visible:shadow-md"
           >
             <div class="relative overflow-hidden aspect-[4/3] bg-cream">
-              <div class="ken-burns-slow w-full h-full transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105">
+              <div class="ken-burns-slow w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.06] group-focus-visible:scale-[1.06]">
                 <ScrollImage
                   :src="item.image"
                   :alt="item.alt"

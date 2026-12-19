@@ -4,6 +4,7 @@ import { ref } from 'vue';
 const FOOTER_IMAGE = 'images/footer-bg.jfif';
 const asset = useAssetUrl();
 const showTexture = ref(true);
+const footerRef = ref<HTMLElement | null>(null);
 
 const navLinks = [
   { label: 'About', id: 'about' },
@@ -13,10 +14,27 @@ const navLinks = [
   { label: 'Gallery', id: 'gallery' },
   { label: 'Find Us', id: 'find-us' },
 ];
+
+useGsapContext(({ gsap, isReduced }) => {
+  if (isReduced || !footerRef.value) return;
+
+  gsap.from('.footer-col', {
+    y: 28,
+    opacity: 0,
+    duration: 0.65,
+    stagger: 0.12,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: footerRef.value,
+      start: 'top 88%',
+      once: true,
+    },
+  });
+});
 </script>
 
 <template>
-  <footer class="relative bg-maroondark text-white overflow-hidden focus-on-dark">
+  <footer ref="footerRef" class="relative bg-maroondark text-white overflow-hidden focus-on-dark">
     <!-- Top animated wave divider -->
     <div class="wave-drift relative -left-4 -right-4 overflow-hidden leading-none pointer-events-none z-10" aria-hidden="true">
       <svg class="relative block w-[106%] h-6 md:h-10 text-white" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -42,20 +60,15 @@ const navLinks = [
     <div class="relative max-w-6xl mx-auto px-4 md:px-8 py-12 lg:py-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-center lg:text-left">
         <!-- Column 1: Logo & Tagline -->
-        <div data-reveal="fade-up" data-delay="0" class="lg:col-span-4">
-          <p
-            data-reveal="fade-in"
-            class="footer-logo-shimmer relative inline-block overflow-hidden font-heading text-2xl font-bold tracking-wider text-gold"
-          >
-            THALAPAKATTI
-          </p>
+        <div class="footer-col lg:col-span-4">
+          <p class="font-heading text-2xl font-bold tracking-wider text-gold">THALAPAKATTI</p>
           <p class="mt-2 text-sm text-white/90 font-light">
             Dindigul-style seeraga samba biryani, cooked with tradition since 1957.
           </p>
         </div>
 
         <!-- Column 2: Contact -->
-        <div data-reveal="fade-up" data-delay="120" class="lg:col-span-4 text-sm text-white/90 font-light space-y-1.5">
+        <div class="footer-col lg:col-span-4 text-sm text-white/90 font-light space-y-1.5">
           <p class="text-xs uppercase tracking-widest text-gold font-medium mb-2">Contact (Sample Details)</p>
           <p>No. 00, Sample Street, Chennai 600 000</p>
           <p>+91 00000 00000</p>
@@ -63,11 +76,7 @@ const navLinks = [
         </div>
 
         <!-- Column 3: Menu Links + Decorative Social Icons -->
-        <div
-          data-reveal="fade-up"
-          data-delay="240"
-          class="lg:col-span-4 flex flex-col items-center lg:items-end justify-between space-y-6"
-        >
+        <div class="footer-col lg:col-span-4 flex flex-col items-center lg:items-end justify-between space-y-6">
           <nav aria-label="Footer" class="flex flex-wrap justify-center lg:justify-end gap-x-5 gap-y-2 text-sm text-white/90">
             <a
               v-for="link in navLinks"
